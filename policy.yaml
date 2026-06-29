@@ -1,0 +1,15 @@
+version: "1.0"
+metadata:
+  name: "gemini-agent-safety-policy"
+policies:
+  - id: "limit-tool-execution"
+    description: "Prevent high-risk database or system modifications"
+    target: "tool::*"
+    effect: "Deny"
+    condition: "input.tool_name in ['drop_table', 'delete_user_directory']"
+
+  - id: "cost-and-token-guardrail"
+    description: "Enforce strict runtime token budgets per call"
+    target: "agent::run"
+    effect: "Deny"
+    condition: "input.max_tokens > 4000"
